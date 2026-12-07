@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b46">
+<meta name="description" content="旅の計画も、思い出も。MY TRIP">
+<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>MY TRIP</title>
+<style>
+:root{--bg:#f4f2eb;--paper:#fffefa;--ink:#20343a;--muted:#7c8987;--accent:#477b70;--line:#e6e5dc;--shadow:0 12px 35px #20343a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;padding-bottom:90px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:780px;margin:auto;padding:20px 18px 35px}.top{display:flex;align-items:center;justify-content:space-between;margin:6px 0 24px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.12em}.brand img{width:38px;height:38px}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:.16em}.title{font-size:27px;font-weight:800;letter-spacing:-.04em;margin:6px 0}.sub{color:var(--muted);font-size:13px;line-height:1.7}.hero{border-radius:26px;overflow:hidden;min-height:190px;background:linear-gradient(120deg,#173b46,#56877c);color:white;padding:25px;position:relative;box-shadow:var(--shadow)}.hero:after{content:"✈";position:absolute;right:24px;bottom:4px;font-size:92px;opacity:.18;transform:rotate(-15deg)}.hero .eyebrow{color:#d8e8df}.hero h1{font-size:28px;line-height:1.35;margin:10px 0;max-width:75%}.hero p{font-size:13px;color:#e2eee9;max-width:72%;line-height:1.7}.section{margin:26px 0 12px;display:flex;justify-content:space-between;align-items:center}.section h2{font-size:17px;margin:0}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow);margin:12px 0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--paper);border:1px solid var(--line);padding:15px;border-radius:17px}.stat b{display:block;font-size:22px;margin-top:7px}.muted{color:var(--muted)}.small{font-size:12px}.btn{border:0;border-radius:14px;padding:12px 16px;background:var(--accent);color:white;font-weight:700}.btn.secondary{background:#e9efeb;color:var(--ink)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#f7e9e5;color:#9b5142}.full{width:100%}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#596b69}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;color:var(--ink);outline-color:var(--accent)}.field textarea{min-height:85px;resize:vertical}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.nav{position:fixed;bottom:0;left:0;right:0;background:#fffefaee;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}.nav button{background:none;border:0;color:#89938e;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;flex:1;max-width:125px;padding:4px}.nav button span:first-child{font-size:20px}.nav button.active{color:var(--accent);font-weight:800}.trip{overflow:hidden;padding:0}.trip-photo{height:135px;background:linear-gradient(120deg,#9bb9ad,#e6d8bd);background-size:cover;background-position:center}.trip-body{padding:15px}.trip-title{font-weight:800;font-size:18px}.pill{display:inline-block;background:#edf2ed;border-radius:20px;padding:5px 9px;font-size:11px;color:#55766b;margin:3px 3px 0 0}.hidden{display:none!important}.tabscreen{display:none}.tabscreen.active{display:block}.listrow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border-bottom:0}.checkrow{display:flex;gap:10px;align-items:center;padding:9px 0}.checkrow input{width:18px;height:18px;accent-color:var(--accent)}.notice{background:#f0f3ed;border-radius:14px;padding:13px;font-size:13px;line-height:1.7}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}.empty{text-align:center;padding:30px 12px;color:var(--muted)}.empty .emoji{font-size:34px;margin-bottom:10px}.photo-preview{width:100%;height:150px;object-fit:cover;border-radius:14px;background:#e5e5dc}
+@media(min-width:600px){.app{padding:28px 28px 40px}.stats{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><img src="icon-192.png" alt=""> MY TRIP</div><div class="eyebrow">YOUR JOURNEY, YOUR STORY</div></header>
+<main>
+<section id="home" class="tabscreen active">
+<div class="hero"><div class="eyebrow">MAKE EVERY JOURNEY COUNT</div><h1>次の旅を、<br>もっと楽しもう。</h1><p>計画から準備、お金の管理まで。<br>あなたの旅をひとつに。</p></div>
+<div class="section"><h2>旅のダッシュボード</h2><span class="small muted" id="today"></span></div>
+<div class="stats"><div class="stat"><span class="small muted">登録した旅行</span><b id="tripCount">0</b></div><div class="stat"><span class="small muted">貯金の合計</span><b id="savedTotal">¥0</b></div><div class="stat"><span class="small muted">旅行の予算</span><b id="budgetTotal">¥0</b></div></div>
+<div class="section"><h2>旅行リスト</h2><button class="btn secondary" onclick="show('trips')">すべて見る</button></div>
+<div id="homeTrips"></div><button class="btn full" onclick="openCreate()">＋ 新しい旅行を作成</button>
+</section>
+<section id="trips" class="tabscreen">
+<div class="eyebrow">YOUR TRIPS</div><h1 class="title">旅リスト</h1><p class="sub">行きたい場所も、決まった旅行もここに。</p>
+<button class="btn full" onclick="openCreate()">＋ 旅行を作成</button><div id="tripList"></div>
+</section>
+<section id="plan" class="tabscreen">
+<div class="eyebrow">TRAVEL BOOK</div><h1 class="title">旅のしおり</h1><p class="sub">日程や行きたい場所、予約メモをまとめよう。</p>
+<div class="field"><label>旅行を選択</label><select id="planTrip" onchange="renderPlan()"></select></div>
+<div id="planContent"></div>
+</section>
+<section id="money" class="tabscreen">
+<div class="eyebrow">TRAVEL BUDGET</div><h1 class="title">お金の管理</h1><p class="sub">予算・貯金・使ったお金をまとめて管理。</p>
+<div class="field"><label>旅行を選択</label><select id="moneyTrip" onchange="renderMoney()"></select></div><div id="moneyContent"></div>
+</section>
+<section id="check" class="tabscreen">
+<div class="eyebrow">GET READY</div><h1 class="title">持ち物リスト</h1><p class="sub">忘れ物がないように、準備をチェック。</p>
+<div class="field"><label>旅行を選択</label><select id="checkTrip" onchange="renderChecks()"></select></div><div id="checkContent"></div>
+</section>
+<section id="support" class="tabscreen">
+<div class="eyebrow">TRIP SUPPORT</div><h1 class="title">旅のサポート</h1><p class="sub">入力した情報から、予算や準備のヒントを提案する無料サポート。</p>
+<div class="field"><label>旅行を選択</label><select id="supportTrip" onchange="renderSupport()"></select></div><div id="supportContent"></div>
+<div class="notice">このサポートはアプリ内の計算とルールで動作します。外部AI APIや有料サービスは使用しません。</div>
+</section>
+<section id="settings" class="tabscreen">
+<div class="eyebrow">SETTINGS & BACKUP</div><h1 class="title">設定・バックアップ</h1>
+<div class="card"><h3>データのバックアップ</h3><p class="sub">旅行データをファイルに保存できます。機種変更やブラウザ変更の前に保存してください。</p><button class="btn full" onclick="exportData()">バックアップを書き出す</button><div class="field"><label>バックアップファイルを読み込む</label><input type="file" id="importFile" accept="application/json" onchange="importData(event)"></div></div>
+<div class="card"><h3>このアプリについて</h3><p class="sub">MY TRIPは無料で使える、端末内保存型の旅行計画アプリです。データはこの端末・ブラウザに保存されます。</p><button class="btn secondary full" onclick="alert('MY TRIP Ver.2')">MY TRIP Ver.2</button></div>
+</section>
+</main>
+</div>
+<nav class="nav">
+<button class="active" data-tab="home" onclick="show('home')"><span>⌂</span>ホーム</button>
+<button data-tab="trips" onclick="show('trips')"><span>✈</span>旅リスト</button>
+<button data-tab="plan" onclick="show('plan')"><span>▤</span>しおり</button>
+<button data-tab="money" onclick="show('money')"><span>￥</span>お金</button>
+<button data-tab="check" onclick="show('check')"><span>✓</span>持ち物</button>
+<button data-tab="support" onclick="show('support')"><span>✧</span>サポート</button>
+<button data-tab="settings" onclick="show('settings')"><span>⚙</span>設定</button>
+</nav>
+<dialog id="createDialog" style="border:0;border-radius:22px;padding:22px;width:min(92%,520px);box-shadow:0 20px 70px #0003">
+<h2 style="margin:0 0 5px">新しい旅行</h2><p class="sub">まずは行き先・日程・予算だけ決めよう。</p>
+<form id="createForm" onsubmit="createTrip(event)">
+<div class="field"><label>行き先</label><input id="destination" placeholder="例：北海道、京都、パリ" required></div>
+<div class="row"><div class="field"><label>出発日</label><input id="startDate" type="date"></div><div class="field"><label>帰宅日</label><input id="endDate" type="date"></div></div>
+<div class="field"><label>予算（円）</label><input id="budget" type="number" min="0" step="1000" placeholder="例：80000"></div>
+<div class="actions"><button type="button" class="btn ghost" onclick="document.getElementById('createDialog').close()">キャンセル</button><button class="btn">旅行を作成</button></div>
+</form></dialog>
+<dialog id="editDialog" style="border:0;border-radius:22px;padding:22px;width:min(92%,520px);box-shadow:0 20px 70px #0003"><div id="editContent"></div></dialog>
+<script>
+const KEY='mytrip_modern_v1';
+const old=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{"trips":[],"active":null}')}catch(e){return {trips:[],active:null}}})();
+let data={trips:Array.isArray(old.trips)?old.trips:[],active:old.active||null};
+const defaults=['財布','スマートフォン','充電器','着替え','下着・靴下','洗面用具','常備薬','身分証明書','予約情報'];
+function normalize(t){return {...t,id:t.id||uid(),name:t.name||t.destination||t.place||'新しい旅行',place:t.place||t.destination||'',destination:t.destination||t.place||'',date:t.date||t.startDate||'',end:t.end||t.endDate||'',budget:Number(t.budget)||0,saved:Number(t.saved)||0,plans:Array.isArray(t.plans)?t.plans:[],checks:Array.isArray(t.checks)&&t.checks.length?t.checks:defaults.map(x=>({text:x,done:false})),history:Array.isArray(t.history)?t.history:[],notes:t.notes||'',theme:t.theme||'#477b70',photo:t.photo||'',photoData:t.photoData||''};}
+data.trips=data.trips.map(normalize);
+function uid(){return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function yen(n){return '¥'+(Number(n)||0).toLocaleString('ja-JP')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function current(){return data.trips.find(t=>t.id===data.active)||data.trips[0]||null}
+function show(id){document.querySelectorAll('.tabscreen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='plan')renderPlan();if(id==='money')renderMoney();if(id==='check')renderChecks();if(id==='support')renderSupport();window.scrollTo(0,0)}
+function openCreate(){document.getElementById('createDialog').showModal()}
+function createTrip(e){e.preventDefault();let place=document.getElementById('destination').value.trim();let t=normalize({id:uid(),name:place+'の旅',place,destination:place,date:document.getElementById('startDate').value,end:document.getElementById('endDate').value,budget:Number(document.getElementById('budget').value)||0});data.trips.unshift(t);data.active=t.id;document.getElementById('createDialog').close();e.target.reset();save();show('trips')}
+function selectOptions(id){let s=document.getElementById(id),oldv=s.value;s.innerHTML=data.trips.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');if(data.trips.some(t=>t.id===oldv))s.value=oldv;else if(current())s.value=current().id}
+function card(t){let img=t.photoData||t.photo;return `<div class="card trip"><div class="trip-photo" style="${img?`background-image:url('${img}')`:''};background-color:${esc(t.theme)}"></div><div class="trip-body"><div class="trip-title">${esc(t.name)}</div><div class="small muted">${esc(t.place)}　${esc(t.date||'日程未設定')}${t.end?' 〜 '+esc(t.end):''}</div><div style="margin-top:9px"><span class="pill">予算 ${yen(t.budget)}</span><span class="pill">貯金 ${yen(t.saved)}</span></div><div class="actions"><button class="btn secondary" onclick="setActive('${t.id}','plan')">しおりを見る</button><button class="btn ghost" onclick="editTrip('${t.id}')">編集</button></div></div></div>`}
+function setActive(id,tab){data.active=id;save();show(tab||'plan')}
+function render(){document.getElementById('today').textContent=new Date().toLocaleDateString('ja-JP');document.getElementById('tripCount').textContent=data.trips.length+'件';document.getElementById('savedTotal').textContent=yen(data.trips.reduce((a,t)=>a+t.saved,0));document.getElementById('budgetTotal').textContent=yen(data.trips.reduce((a,t)=>a+t.budget,0));document.getElementById('homeTrips').innerHTML=data.trips.slice(0,2).map(card).join('')||'<div class="empty"><div class="emoji">✈</div>まだ旅行がありません。最初の旅を作ってみよう。</div>';document.getElementById('tripList').innerHTML=data.trips.map(card).join('')||'<div class="empty">旅行を作成すると、ここに表示されます。</div>';['planTrip','moneyTrip','checkTrip','supportTrip'].forEach(selectOptions);renderPlan();renderMoney();renderChecks();renderSupport()}
+function editTrip(id){let t=data.trips.find(x=>x.id===id);if(!t)return;document.getElementById('editContent').innerHTML=`<h2>旅行を編集</h2><div class="field"><label>旅行名</label><input id="eName" value="${esc(t.name)}"></div><div class="field"><label>行き先</label><input id="ePlace" value="${esc(t.place)}"></div><div class="row"><div class="field"><label>出発日</label><input id="eDate" type="date" value="${esc(t.date)}"></div><div class="field"><label>帰宅日</label><input id="eEnd" type="date" value="${esc(t.end)}"></div></div><div class="field"><label>予算</label><input id="eBudget" type="number" value="${t.budget}"></div><div class="field"><label>テーマカラー</label><input id="eTheme" type="color" value="${/^#[0-9a-f]{6}$/i.test(t.theme)?t.theme:'#477b70'}"></div><div class="field"><label>旅行の写真（自分の写真に変更できます）</label><input id="ePhoto" type="file" accept="image/*"><img id="ePreview" class="photo-preview" src="${t.photoData||t.photo||''}" onerror="this.style.display='none'"></div><div class="actions"><button class="btn ghost" onclick="document.getElementById('editDialog').close()">閉じる</button><button class="btn" onclick="saveEdit('${id}')">保存</button><button class="btn danger" onclick="deleteTrip('${id}')">削除</button></div>`;let f=document.getElementById('ePhoto');f.onchange=()=>{let file=f.files[0];if(file){let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),scale=Math.min(1,1400/im.width);c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);document.getElementById('ePreview').src=c.toDataURL('image/jpeg',.8)};im.src=r.result};r.readAsDataURL(file)}};document.getElementById('editDialog').showModal()}
+function saveEdit(id){let t=data.trips.find(x=>x.id===id);if(!t)return;t.name=document.getElementById('eName').value||t.name;t.place=document.getElementById('ePlace').value;t.destination=t.place;t.date=document.getElementById('eDate').value;t.end=document.getElementById('eEnd').value;t.budget=Number(document.getElementById('eBudget').value)||0;t.theme=document.getElementById('eTheme').value;let f=document.getElementById('ePhoto').files[0];if(f){let src=document.getElementById('ePreview').src;if(src.startsWith('data:'))t.photoData=src}document.getElementById('editDialog').close();save()}
+function deleteTrip(id){if(!confirm('この旅行を削除しますか？'))return;data.trips=data.trips.filter(t=>t.id!==id);if(data.active===id)data.active=data.trips[0]?.id||null;document.getElementById('editDialog').close();save()}
+function getSelected(select){return data.trips.find(t=>t.id===document.getElementById(select).value)||null}
+function renderPlan(){let t=getSelected('planTrip'),el=document.getElementById('planContent');if(!t){el.innerHTML='<div class="empty">先に旅行を作成してください。</div>';return}el.innerHTML=`<div class="card"><h3>${esc(t.name)}</h3><p class="sub">${esc(t.place)}　${esc(t.date)}${t.end?' 〜 '+esc(t.end):''}</p><div class="field"><label>ホテル・交通・予約などのメモ</label><textarea id="tripNotes" placeholder="ホテル名、予約番号、移動方法など">${esc(t.notes)}</textarea></div><button class="btn full" onclick="saveNotes('${t.id}')">メモを保存</button></div><div class="card"><h3>スケジュール</h3><div id="planItems">${t.plans.map((p,i)=>`<div class="listrow"><div><b>${esc(p.time||'')}</b>　${esc(p.place||p.title||'')}</div><button class="btn danger" onclick="removePlan('${t.id}',${i})">削除</button></div>`).join('')||'<p class="small muted">予定を追加して旅の流れを作ろう。</p>'}</div><div class="row"><div class="field"><label>時間</label><input id="pTime" type="time"></div><div class="field"><label>場所・予定</label><input id="pPlace" placeholder="例：観光、昼食"></div></div><div class="field"><label>メモ</label><input id="pNote" placeholder="任意"></div><button class="btn full" onclick="addPlan('${t.id}')">＋ 予定を追加</button></div>`}
+function saveNotes(id){let t=data.trips.find(x=>x.id===id);t.notes=document.getElementById('tripNotes').value;save()}
+function addPlan(id){let t=data.trips.find(x=>x.id===id),place=document.getElementById('pPlace').value.trim();if(!place)return;t.plans.push({time:document.getElementById('pTime').value,place,note:document.getElementById('pNote').value});save()}
+function removePlan(id,i){let t=data.trips.find(x=>x.id===id);t.plans.splice(i,1);save()}
+function renderMoney(){let t=getSelected('moneyTrip'),el=document.getElementById('moneyContent');if(!t){el.innerHTML='<div class="empty">先に旅行を作成してください。</div>';return}let spent=t.history.reduce((a,x)=>a+(Number(x.amount)||0),0);el.innerHTML=`<div class="stats"><div class="stat"><span class="small muted">予算</span><b>${yen(t.budget)}</b></div><div class="stat"><span class="small muted">貯金</span><b>${yen(t.saved)}</b></div><div class="stat"><span class="small muted">記録した出費</span><b>${yen(spent)}</b></div></div><div class="card"><h3>貯金を追加</h3><div class="field"><label>金額（円）</label><input id="saveAmount" type="number" min="1" placeholder="例：3000"></div><button class="btn full" onclick="addSaving('${t.id}')">貯金を記録</button></div><div class="card"><h3>出費を記録</h3><div class="row"><div class="field"><label>内容</label><input id="spName" placeholder="例：交通費"></div><div class="field"><label>金額</label><input id="spAmount" type="number" min="1" placeholder="円"></div></div><button class="btn full" onclick="addSpend('${t.id}')">出費を追加</button><h3>出費履歴</h3>${t.history.map((x,i)=>`<div class="listrow"><span>${esc(x.name)}</span><b>${yen(x.amount)}</b></div>`).join('')||'<p class="small muted">まだ出費はありません。</p>'}</div>`}
+function addSaving(id){let t=data.trips.find(x=>x.id===id),n=Number(document.getElementById('saveAmount').value);if(n>0){t.saved+=n;save()}}
+function addSpend(id){let t=data.trips.find(x=>x.id===id),name=document.getElementById('spName').value.trim(),n=Number(document.getElementById('spAmount').value);if(name&&n>0){t.history.push({name,amount:n,date:new Date().toISOString().slice(0,10)});save()}}
+function renderChecks(){let t=getSelected('checkTrip'),el=document.getElementById('checkContent');if(!t){el.innerHTML='<div class="empty">先に旅行を作成してください。</div>';return}el.innerHTML=`<div class="card"><div class="section"><h3>持ち物チェック</h3><span class="small muted">${t.checks.filter(x=>x.done).length}/${t.checks.length} 完了</span></div>${t.checks.map((x,i)=>`<label class="checkrow"><input type="checkbox" ${x.done?'checked':''} onchange="toggleCheck('${t.id}',${i},this.checked)"><span style="${x.done?'text-decoration:line-through;color:#89938e':''}">${esc(x.text)}</span></label>`).join('')}<div class="row"><div class="field"><input id="newCheck" placeholder="持ち物を追加"></div><button class="btn" style="align-self:center" onclick="addCheck('${t.id}')">追加</button></div></div>`}
+function toggleCheck(id,i,v){let t=data.trips.find(x=>x.id===id);t.checks[i].done=v;save()}
+function addCheck(id){let t=data.trips.find(x=>x.id===id),s=document.getElementById('newCheck').value.trim();if(s){t.checks.push({text:s,done:false});save()}}
+function renderSupport(){let t=getSelected('supportTrip'),el=document.getElementById('supportContent');if(!t){el.innerHTML='<div class="empty">先に旅行を作成してください。</div>';return}let days=0;if(t.date&&t.end){days=Math.max(1,Math.round((new Date(t.end)-new Date(t.date))/86400000)+1)}let spent=t.history.reduce((a,x)=>a+(Number(x.amount)||0),0),left=t.budget-spent,monthly=days&&t.budget?Math.ceil(t.budget/Math.max(1,Math.ceil((new Date(t.date)-new Date())/(86400000*30)))):0;let tips=[];if(!t.budget)tips.push('予算を設定すると、使える金額の目安を確認できます。');else if(left<0)tips.push('記録した出費が予算を超えています。残りの予定を見直してみよう。');else tips.push('記録上の予算残りは'+yen(left)+'です。大きな出費は早めに記録しておこう。');if(days)tips.push('旅行は約'+days+'日間。予定を詰め込みすぎず、移動や休憩の時間も確保しよう。');else tips.push('出発日と帰宅日を登録すると、日数に合わせた準備を考えやすくなります。');if(t.plans.length>days*4&&days)tips.push('予定が多めです。移動時間や食事・休憩の余裕があるか確認してみよう。');if(t.checks.some(x=>!x.done))tips.push('持ち物は'+t.checks.filter(x=>!x.done).length+'件未チェックです。前日までに確認しよう。');el.innerHTML=`<div class="card"><h3>${esc(t.name)}へのアドバイス</h3><div class="notice">${tips.map(x=>'• '+esc(x)).join('<br>')}</div><div class="section"><h3>準備状況</h3></div><div class="listrow"><span>予定の登録</span><b>${t.plans.length}件</b></div><div class="listrow"><span>持ち物チェック</span><b>${t.checks.filter(x=>x.done).length}/${t.checks.length}</b></div><div class="listrow"><span>予算残り（記録分）</span><b>${t.budget?yen(left):'予算未設定'}</b></div></div>`}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-trip-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.trips))throw Error();if(!confirm('現在のデータに読み込んだ旅行を追加しますか？'))return;data.trips=[...d.trips.map(normalize),...data.trips];data.active=data.trips[0]?.id||null;save();alert('読み込みました')}catch(err){alert('ファイルを読み込めませんでした')}};r.readAsText(f)}
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
